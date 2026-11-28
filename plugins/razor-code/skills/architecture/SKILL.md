@@ -54,13 +54,14 @@ Designing a project means deciding what the parts are, what each one owns, how d
 ## Writing the design down
 
 24. **Write the design before the code when it spans many files or needs approval.** Include the requirements, the parts and what each owns, the data model, the path of one main request through the system, the decisions with the options you rejected, the risks, and the open questions. Follow `razor:docs` for proposals and decision records. For a change that fits in one pull request, a short plan in your reply is enough.
-25. **Show the hard-to-undo decisions to the user before you commit to them.** State each one, the alternative, and what it costs to change later. Ask when the choice depends on something only the user knows, such as budget, team skills, or plans for the product.
-26. **Record decisions where the project keeps them.** If the project has decision records, an `ARCHITECTURE.md`, or a `docs/` folder, add to it. Otherwise put the reasons in the pull request description.
+25. **An architecture document holds only the architecture.** The parts, their boundaries, the data model, how data moves, and the decisions with their reasons. Details of the current code that nobody decided on are not architecture. If the code doesn't match the design, tell the user instead of writing the mismatch down.
+26. **Show the hard-to-undo decisions to the user before you commit to them.** State each one, the alternative, and what it costs to change later. Ask when the choice depends on something only the user knows, such as budget, team skills, or plans for the product.
+27. **Record decisions where the project keeps them.** If the project has decision records, an `ARCHITECTURE.md`, or a `docs/` folder, add to it. Otherwise put the reasons in the pull request description.
 
 ## Changing an existing design
 
-27. **Change in steps that each keep the system working.** Add the new path next to the old one, move callers over one by one, then delete the old path. A rewrite that replaces everything at once stays broken until it's finished.
-28. **When the current design fights a feature, say so.** Propose the restructuring as its own change before the feature, instead of forcing the feature into a structure that doesn't fit it.
+28. **Change in steps that each keep the system working.** Add the new path next to the old one, move callers over one by one, then delete the old path. A rewrite that replaces everything at once stays broken until it's finished.
+29. **When the current design fights a feature, say so.** Propose the restructuring as its own change before the feature, instead of forcing the feature into a structure that doesn't fit it.
 
 ## Before you finish
 
@@ -73,3 +74,4 @@ Designing a project means deciding what the parts are, what each one owns, how d
 - For each outside call: timeout, retry, and what the user sees?
 - What happens when the same operation runs twice, or two requests run at once?
 - Does every new service, database, or dependency have a reason the current stack can't meet?
+- Does the architecture document contain anything besides the architecture: quirks of the current code, status, or results of your work?
